@@ -223,11 +223,11 @@ public sealed class SeparateJsonTokensComponent : Component
         var values = new List<JsonValueData>();
         foreach (JsonToken? token in JsonComponentSupport.Leaves(tokens))
         {
+            // An empty slot is skipped. It is what the archived Read JSON Array/Object output for a JSON null,
+            // where GH1 0.3.3 output an invalid token that GH1 Separate skips; aborting would also drop the
+            // valid tokens.
             if (token is null)
-            {
-                access.AddWarning("Failed to read JToken", "The list contains an empty item.");
-                return;
-            }
+                continue;
 
             if (JsonObjectData.TryFrom(token, out var obj))
                 objects.Add(obj!);
