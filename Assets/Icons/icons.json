@@ -1129,7 +1129,8 @@
       "legacyPng": "Icons_read_json_array_24x24.png",
       "matchError": 5.26,
       "classes": [
-        "ReadJsonArrayComponent"
+        "ReadJsonArrayComponent",
+        "ReadJsonArrayComponent_ARCHIVED"
       ],
       "faces": 5,
       "shadows": 1,
@@ -1140,7 +1141,8 @@
       "legacyPng": "Icons_read_json_object_24x24.png",
       "matchError": 5.24,
       "classes": [
-        "ReadJsonObjectComponent"
+        "ReadJsonObjectComponent",
+        "ReadJsonObjectComponent_ARCHIVED"
       ],
       "faces": 5,
       "shadows": 1,

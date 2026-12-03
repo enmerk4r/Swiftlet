@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 - 2026-12-02
+
+### Changed
+
+- Read JSON Array and Read JSON Object in existing Grasshopper 1 definitions work as in 0.3.3 again: a JSON null item gives an empty item, also after opening the definition in Grasshopper 2. The versions in the Grasshopper 1 toolbar are new components that give a JSON null token instead, as do the Grasshopper 2 components.
+- Separate JSON Tokens in Grasshopper 2 skips empty items instead of stopping with a warning.
+
 ## 0.4.0 - 2026-11-18
 
 ### Added
