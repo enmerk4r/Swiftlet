@@ -2,9 +2,9 @@
   "about": "GH1 -> GH2 parity checklist. GH1 fields are generated from a runtime dump of the built GH1 assembly plus a source scan (build/parity/build_parity_catalog.py). The 'gh2' blocks are generated from the built GH2 assembly and its migration rules by build/parity/build_parity_gh2.py (status, diffs); only 'notes' is edited by hand.",
   "gh1Assembly": "Swiftlet.Gh.Rhino8",
   "counts": {
-    "components": 120,
+    "components": 122,
     "params": 19,
-    "archived": 5,
+    "archived": 7,
     "withoutIcon": []
   },
   "entries": [
@@ -5027,7 +5027,7 @@
     {
       "class": "ReadJsonArrayComponent",
       "kind": "component",
-      "gh1Guid": "66bfbf37-4512-4f12-85b5-90003e224fb0",
+      "gh1Guid": "655e2c61-5d26-494a-bd7b-f7b71bfbe8ee",
       "name": "Read JSON Array",
       "nickname": "RJA",
       "description": "Read a JSON Array into a series of searchable JSON objects",
@@ -5089,7 +5089,7 @@
     {
       "class": "ReadJsonObjectComponent",
       "kind": "component",
-      "gh1Guid": "acc96ec4-b5d8-49fc-b8cf-2e604430388b",
+      "gh1Guid": "2696c7a6-29ce-4fa7-a7ce-2b07de193971",
       "name": "Read JSON Object",
       "nickname": "RJO",
       "description": "Get all keys and values from JObject",
@@ -5382,6 +5382,132 @@
           "differ": []
         },
         "notes": ""
+      }
+    },
+    {
+      "class": "ReadJsonArrayComponent_ARCHIVED",
+      "kind": "component",
+      "gh1Guid": "66bfbf37-4512-4f12-85b5-90003e224fb0",
+      "name": "Read JSON Array",
+      "nickname": "RJA",
+      "description": "Read a JSON Array into a series of searchable JSON objects",
+      "tab": "Swiftlet",
+      "panel": "4. Read JSON",
+      "exposure": "hidden",
+      "archived": true,
+      "baseClasses": [
+        "GH_Component"
+      ],
+      "sourceFiles": [
+        "ARCHIVED/ReadJsonArrayComponent_ARCHIVED.cs"
+      ],
+      "icon": "read-json-array",
+      "inputs": [
+        {
+          "name": "Array",
+          "nickname": "JA",
+          "description": "JSON Array to be broken down into individual JSON objects",
+          "access": "item",
+          "optional": false,
+          "typeName": "JSON Token",
+          "paramClass": "Swiftlet.Gh.Rhino8.Params.JsonNodeParam",
+          "dataMapping": "None"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "JTokens",
+          "nickname": "JT",
+          "description": "JSON tokens as list",
+          "access": "list",
+          "optional": false,
+          "typeName": "JSON Token",
+          "paramClass": "Swiftlet.Gh.Rhino8.Params.JsonNodeParam",
+          "dataMapping": "None"
+        }
+      ],
+      "portNotes": {},
+      "gh2": {
+        "class": "ReadJsonArrayComponent_ARCHIVED",
+        "ioId": "b1cf9b1a-ad08-43ac-b616-398dcf6fd922",
+        "status": "archived",
+        "migration": {
+          "rule": "Gh1MigrationRule",
+          "table": "ReadJsonMigrationTable",
+          "target": "ReadJsonArrayComponent_ARCHIVED"
+        },
+        "diffs": [],
+        "warnings": [],
+        "nicknames": null,
+        "notes": "Keeps 0.3.3's null handling: a JSON null item is an empty slot."
+      }
+    },
+    {
+      "class": "ReadJsonObjectComponent_ARCHIVED",
+      "kind": "component",
+      "gh1Guid": "acc96ec4-b5d8-49fc-b8cf-2e604430388b",
+      "name": "Read JSON Object",
+      "nickname": "RJO",
+      "description": "Get all keys and values from JObject",
+      "tab": "Swiftlet",
+      "panel": "4. Read JSON",
+      "exposure": "hidden",
+      "archived": true,
+      "baseClasses": [
+        "GH_Component"
+      ],
+      "sourceFiles": [
+        "ARCHIVED/ReadJsonObjectComponent_ARCHIVED.cs"
+      ],
+      "icon": "read-json-object",
+      "inputs": [
+        {
+          "name": "JObject",
+          "nickname": "JO",
+          "description": "JObject to get the keys and values from",
+          "access": "item",
+          "optional": false,
+          "typeName": "JSON Token",
+          "paramClass": "Swiftlet.Gh.Rhino8.Params.JsonNodeParam",
+          "dataMapping": "None"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Keys",
+          "nickname": "K",
+          "description": "JObject keys",
+          "access": "list",
+          "optional": false,
+          "typeName": "Text",
+          "paramClass": "Grasshopper.Kernel.Parameters.Param_String",
+          "dataMapping": "None"
+        },
+        {
+          "name": "JTokens",
+          "nickname": "JT",
+          "description": "Parsed JSON Tokens",
+          "access": "list",
+          "optional": false,
+          "typeName": "JSON Token",
+          "paramClass": "Swiftlet.Gh.Rhino8.Params.JsonNodeParam",
+          "dataMapping": "None"
+        }
+      ],
+      "portNotes": {},
+      "gh2": {
+        "class": "ReadJsonObjectComponent_ARCHIVED",
+        "ioId": "b5f0fbda-ff8b-4d94-b8e8-b920dec9578f",
+        "status": "archived",
+        "migration": {
+          "rule": "Gh1MigrationRule",
+          "table": "ReadJsonMigrationTable",
+          "target": "ReadJsonObjectComponent_ARCHIVED"
+        },
+        "diffs": [],
+        "warnings": [],
+        "nicknames": null,
+        "notes": "Keeps 0.3.3's null handling: a JSON null item is an empty slot."
       }
     },
     {

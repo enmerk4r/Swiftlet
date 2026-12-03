@@ -46,6 +46,6 @@ public sealed class ReadJsonArrayComponent : GH_Component
 
     protected override System.Drawing.Bitmap? Icon => ShellIcons.For(GetType());
 
-    public override Guid ComponentGuid => new("66bfbf37-4512-4f12-85b5-90003e224fb0");
+    public override Guid ComponentGuid => new("655e2c61-5d26-494a-bd7b-f7b71bfbe8ee");
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Read JSON Array and Read JSON Object in existing definitions work as in 0.3.3 again: a JSON null item gives an empty item. The versions in the toolbar are new components that give a JSON null token instead.
+
 ## 0.4.0 - 2026-11-18
 
 ### Added

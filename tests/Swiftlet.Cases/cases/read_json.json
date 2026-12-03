@@ -281,6 +281,76 @@
   "expectError": true
  },
  {
+  "name": "ReadArray archived (0.3.3): JSON null is an empty item",
+  "gh1": "ReadJsonArrayComponent_ARCHIVED",
+  "inputs": [
+   {
+    "json": "[1,null,\"x\"]"
+   }
+  ],
+  "expect": [
+   [
+    {
+     "json": "1"
+    },
+    null,
+    {
+     "json": "\"x\""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "ReadArray archived: not an array warns",
+  "gh1": "ReadJsonArrayComponent_ARCHIVED",
+  "inputs": [
+   {
+    "json": "{\"a\":1}"
+   }
+  ]
+ },
+ {
+  "name": "ReadObject archived (0.3.3): JSON null value is an empty item",
+  "gh1": "ReadJsonObjectComponent_ARCHIVED",
+  "inputs": [
+   {
+    "json": "{\"b\":2,\"a\":[true],\"c\":null}"
+   }
+  ],
+  "expect": [
+   [
+    {
+     "text": "b"
+    },
+    {
+     "text": "a"
+    },
+    {
+     "text": "c"
+    }
+   ],
+   [
+    {
+     "json": "2"
+    },
+    {
+     "json": "[true]"
+    },
+    null
+   ]
+  ]
+ },
+ {
+  "name": "ReadObject archived: not an object is an error",
+  "gh1": "ReadJsonObjectComponent_ARCHIVED",
+  "inputs": [
+   {
+    "json": "[1]"
+   }
+  ],
+  "expectError": true
+ },
+ {
   "name": "ReadValue: string",
   "gh1": "ReadJsonValueComponent",
   "inputs": [
