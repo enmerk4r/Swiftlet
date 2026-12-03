@@ -14,27 +14,17 @@ namespace Swiftlet.Gh2.Components.Json;
 // Swiftlet 0.3.3's handling of JSON null items: GH1 0.3.3 output an invalid, empty token for them, which in
 // GH2 is an empty (null) slot. The list keeps its length, so items stay aligned with the input and the keys.
 
-/// <summary>Values plus a null mask for <c>SetTwig</c>: JSON null items become empty slots.</summary>
+/// <summary>Twig values in which JSON null items are empty slots.</summary>
+/// <remarks>For a reference type GH2 ignores a <c>SetTwig</c> nulls mask and derives empty slots from
+/// null values, so the slot has to hold a null reference, not <see cref="JsonToken.Null"/>.</remarks>
 internal static class LegacyJsonNullSlots
 {
-    public static (JsonToken[] Values, bool[] Nulls) From(IReadOnlyList<JsonNode?> nodes)
+    public static JsonToken?[] From(IReadOnlyList<JsonNode?> nodes)
     {
-        var values = new JsonToken[nodes.Count];
-        var nulls = new bool[nodes.Count];
+        var values = new JsonToken?[nodes.Count];
         for (int i = 0; i < nodes.Count; i++)
-        {
-            if (nodes[i] is null)
-            {
-                nulls[i] = true;
-                values[i] = JsonToken.Null;
-            }
-            else
-            {
-                values[i] = new JsonToken(nodes[i]);
-            }
-        }
-
-        return (values, nulls);
+            values[i] = nodes[i] is null ? null : new JsonToken(nodes[i]);
+        return values;
     }
 }
 
@@ -64,8 +54,7 @@ public sealed class ReadJsonArrayComponent_ARCHIVED : Component
             return;
         }
 
-        var (values, nulls) = LegacyJsonNullSlots.From(array.ToList());
-        access.SetTwig(0, values, null, nulls);
+        access.SetTwig(0, LegacyJsonNullSlots.From(array.ToList()));
     }
 }
 
@@ -104,8 +93,7 @@ public sealed class ReadJsonObjectComponent_ARCHIVED : Component
             nodes.Add(pair.Value);
         }
 
-        var (values, nulls) = LegacyJsonNullSlots.From(nodes);
         access.SetTwig(0, keys.ToArray());
-        access.SetTwig(1, values, null, nulls);
+        access.SetTwig(1, LegacyJsonNullSlots.From(nodes));
     }
 }
