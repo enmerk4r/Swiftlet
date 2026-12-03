@@ -51,4 +51,3 @@ public sealed class ReadJsonArrayComponent_ARCHIVED : GH_Component
 
     public override Guid ComponentGuid => new("66bfbf37-4512-4f12-85b5-90003e224fb0");
 }
-
